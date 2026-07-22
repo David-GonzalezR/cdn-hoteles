@@ -1,0 +1,18 @@
+{
+  "_comment": "[CUSTOM: DATOS DE LA APLICACIÓN] Cambia el name, short_name y colores para cada abogado. Reemplaza el logo.png por su logo cuadrado.",
+  "name": "Dr. Juan Martínez — Abogado",
+  "short_name": "Dr. Martínez",
+  "description": "Asesoría legal estratégica para personas y empresas.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#05060f",
+  "theme_color": "#05060f",
+  "icons": [
+    {
+      "src": "./logo.png",
+      "sizes": "192x192 512x512 any",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

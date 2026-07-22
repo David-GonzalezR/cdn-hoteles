@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+<title>Reservas — Hotel Grand Elegance</title>
+<meta name="description" content="Solicita tu reserva en el Hotel Grand Elegance." />
+<meta name="theme-color" content="#0b1319" />
+<link rel="manifest" href="./manifest.json" />
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="page">
+    <a class="back" href="./index.html">← Volver al inicio</a>
+    <h1>Reserva tu estadía</h1>
+    <p class="lead">Completa los datos y te enviaremos la disponibilidad y tarifas al instante.</p>
+
+    <div class="policies-alert">
+      <strong>Políticas de Ingreso:</strong> Check-in 15:00 — Check-out 12:00
+    </div>
+
+    <h2 style="font-size: 16px; margin-bottom: 12px; color: #fff; text-align: center;">Habitaciones disponibles</h2>
+    <div class="rooms-grid">
+      <div class="room-card">
+        <h4>Suite Presidencial</h4>
+        <span class="room-price">$1,130,500 COP / noche</span>
+        <p class="room-desc">Máximo lujo con vistas panorámicas, sala de estar independiente y atención VIP.</p>
+        <div class="room-features">
+          <span>✔ Cama King</span>
+          <span>✔ Jacuzzi</span>
+          <span>✔ Minibar</span>
+          <span>✔ Balcón</span>
+        </div>
+      </div>
+      <div class="room-card">
+        <h4>Suite Familiar</h4>
+        <span class="room-price">$975,000 COP / noche</span>
+        <p class="room-desc">Amplitud y comodidad para toda la familia con habitaciones conectadas.</p>
+        <div class="room-features">
+          <span>✔ 2 Camas Dobles</span>
+          <span>✔ TV Inteligente</span>
+          <span>✔ Comedor</span>
+          <span>✔ Bañera</span>
+        </div>
+      </div>
+      <div class="room-card">
+        <h4>Doble de Lujo</h4>
+        <span class="room-price">$772,191 COP / noche</span>
+        <p class="room-desc">Elegancia moderna ideal para parejas, con todas las comodidades premium.</p>
+        <div class="room-features">
+          <span>✔ Cama King</span>
+          <span>✔ Aire Acond.</span>
+          <span>✔ Wifi Gratis</span>
+          <span>✔ Vista Piscina</span>
+        </div>
+      </div>
+      <div class="room-card">
+        <h4>Estándar</h4>
+        <span class="room-price">$609,300 COP / noche</span>
+        <p class="room-desc">Descanso perfecto y ambiente acogedor al mejor precio disponible.</p>
+        <div class="room-features">
+          <span>✔ Cama Queen</span>
+          <span>✔ TV Plana</span>
+          <span>✔ Armario</span>
+          <span>✔ Ducha</span>
+        </div>
+      </div>
+    </div>
+
+    <form id="contactForm" class="form-card" novalidate>
+      <label for="nombre">Nombre completo</label>
+      <input id="nombre" name="nombre" type="text" required placeholder="Tu nombre" />
+
+      <label for="email">Correo electrónico</label>
+      <input id="email" name="email" type="email" required placeholder="tu@correo.com" />
+
+      <label for="telefono">Teléfono / WhatsApp</label>
+      <input id="telefono" name="telefono" type="tel" required placeholder="+57 300 000 0000" />
+
+      <div style="display: flex; gap: 10px;">
+        <div style="flex: 1;">
+          <label for="llegada">Check-in</label>
+          <input id="llegada" name="Check-in" type="date" required style="width:100%" />
+        </div>
+        <div style="flex: 1;">
+          <label for="salida">Check-out</label>
+          <input id="salida" name="Check-out" type="date" required style="width:100%" />
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 10px;">
+        <div style="flex: 1;">
+          <label for="habitacion">Habitación</label>
+          <select id="habitacion" name="Habitacion" required>
+            <option value="Suite Presidencial">Suite Presidencial</option>
+            <option value="Suite Familiar">Suite Familiar</option>
+            <option value="Doble de Lujo" selected>Doble de Lujo</option>
+            <option value="Estándar">Estándar</option>
+          </select>
+        </div>
+        <div style="flex: 1;">
+          <label for="huespedes">Huéspedes</label>
+          <select id="huespedes" name="Huespedes" required>
+            <option value="1">1 Adulto</option>
+            <option value="2" selected>2 Adultos</option>
+            <option value="3">3 Adultos</option>
+            <option value="4">4 Adultos</option>
+            <option value="Familiar">Familiar (2 Ad. + Niños)</option>
+          </select>
+        </div>
+      </div>
+
+      <label for="mensaje">Comentarios especiales</label>
+      <textarea id="mensaje" name="mensaje" placeholder="¿Celebras algo especial o necesitas requerimientos adicionales?"></textarea>
+
+      <button type="submit">Solicitar Cotización</button>
+    </form>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>

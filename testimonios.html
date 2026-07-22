@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+<title>Testimonios — Hotel Grand Elegance</title>
+<meta name="description" content="Lee las experiencias de nuestros huéspedes en el Hotel Grand Elegance." />
+<meta name="theme-color" content="#0b1319" />
+<link rel="manifest" href="./manifest.json" />
+<link rel="stylesheet" href="./styles.css" />
+<style>
+  .testimonial-card {
+    background: rgba(20, 34, 43, 0.6);
+    border: 1px solid rgba(212, 175, 55, 0.25);
+    border-radius: var(--card-radius);
+    padding: 16px;
+    margin-bottom: 16px;
+  }
+  .stars {
+    color: var(--neon);
+    font-size: 18px;
+    margin-bottom: 8px;
+  }
+  .testimonial-text {
+    font-size: 14px;
+    line-height: 1.5;
+    color: #cfd6f5;
+    margin: 0 0 12px;
+    font-style: italic;
+  }
+  .testimonial-author {
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .testimonial-author img {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+</style>
+</head>
+<body>
+  <main class="page">
+    <a class="back" href="./index.html">← Volver al inicio</a>
+    <h1>Testimonios</h1>
+    <p class="lead">Lo que nuestros huéspedes dicen de nosotros.</p>
+
+    <div class="testimonials-list">
+      <article class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"La atención es espectacular. Las habitaciones son amplias y muy cómodas. Sin duda el mejor lugar para descansar."</p>
+        <div class="testimonial-author">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?q=80&w=100&auto=format&fit=crop" alt="Laura Gómez">
+          <span>Laura Gómez</span>
+        </div>
+      </article>
+
+      <article class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"El spa y el desayuno buffet superaron nuestras expectativas. Definitivamente volveremos en nuestras próximas vacaciones."</p>
+        <div class="testimonial-author">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=100&auto=format&fit=crop" alt="Carlos Ramírez">
+          <span>Carlos Ramírez</span>
+        </div>
+      </article>
+
+      <article class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-text">"Un diseño elegante y un servicio impecable. Todo el personal fue muy amable, ideal para viajes de pareja."</p>
+        <div class="testimonial-author">
+          <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?q=80&w=100&auto=format&fit=crop" alt="Mariana Silva">
+          <span>Mariana Silva</span>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <script src="./script.js"></script>
+</body>
+</html>
