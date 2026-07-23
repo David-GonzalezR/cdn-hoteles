@@ -1,3 +1,17 @@
+import {
+    db,
+    collection,
+    addDoc,
+    serverTimestamp,
+    getDocs,
+    query,
+    where,
+    orderBy
+} from "./js/firebase.js";
+
+console.log(db);
+console.log("Firestore:", db);
+
 (function () {
   /* ========================================= */
   /* [CUSTOM: DATOS DEL CONTACTO (VCard)]      */
@@ -310,3 +324,110 @@
     }
   });
 })();
+
+
+const form = document.getElementById("reviewForm");
+
+if (form) {
+
+    form.addEventListener("submit", async (e) => {
+
+        e.preventDefault();
+
+        try {
+
+            await addDoc(collection(db, "resenas"), {
+
+                nombre: document.getElementById("nombre").value.trim(),
+
+                comentario: document.getElementById("comentario").value.trim(),
+
+                estrellas: parseInt(document.getElementById("estrellas").value),
+
+                aprobada: false,
+
+                origen: "web",
+
+                fecha: serverTimestamp(),
+
+                fotoperfil: ""
+
+            });
+
+            form.innerHTML = `
+              <div style="text-align: center; padding: 20px;">
+                <svg viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="var(--neon)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-bottom: 15px;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <h2 style="margin:0 0 10px; color: #fff;">¡Gracias por tu reseña!</h2>
+                <p style="color: var(--muted); font-size: 14px;">Tu opinión es muy valiosa para nosotros y para futuros huéspedes.</p>
+                <button type="button" onclick="location.reload()" style="margin-top: 15px; width: auto; padding: 10px 20px;">Escribir otra reseña</button>
+              </div>
+            `;
+            // Recargar la lista para mostrar la nueva reseña de inmediato
+            if (typeof loadReviews === "function") {
+                loadReviews();
+            }
+        } catch (error) {
+            console.error("ERROR FIRESTORE:", error);
+            alert(error.message);
+        }
+    });
+}
+
+const listaTestimonios = document.getElementById("listaTestimonios");
+if (listaTestimonios) {
+    async function loadReviews() {
+        try {
+            // Cargar reseñas ordenadas por fecha
+            const q = query(collection(db, "resenas"), orderBy("fecha", "desc"));
+            const querySnapshot = await getDocs(q);
+            
+            listaTestimonios.innerHTML = "";
+            
+            if (querySnapshot.empty) {
+                listaTestimonios.innerHTML = "<p style='text-align:center; color: var(--muted);'>Aún no hay reseñas. ¡Sé el primero en opinar!</p>";
+                return;
+            }
+
+            let loadedCount = 0;
+            querySnapshot.forEach((doc) => {
+                const data = doc.data();
+                
+                // Si deseas filtrar solo aprobadas, descomenta la siguiente línea:
+                // if (data.aprobada === false) return; 
+
+                loadedCount++;
+                const stars = "★".repeat(data.estrellas || 5) + "☆".repeat(5 - (data.estrellas || 5));
+                
+                let dateStr = "Recientemente";
+                if (data.fecha) {
+                    const date = data.fecha.toDate();
+                    dateStr = date.toLocaleDateString("es-ES", { year: 'numeric', month: 'long', day: 'numeric' });
+                }
+
+                const card = document.createElement("article");
+                card.className = "review-card";
+                card.innerHTML = `
+                    <div class="review-header">
+                        <div>
+                            <div class="review-name">${data.nombre}</div>
+                            <span class="review-date">${dateStr}</span>
+                        </div>
+                        <div class="review-stars">${stars}</div>
+                    </div>
+                    <p class="review-body">"${data.comentario}"</p>
+                `;
+                listaTestimonios.appendChild(card);
+            });
+            
+            if (loadedCount === 0) {
+               listaTestimonios.innerHTML = "<p style='text-align:center; color: var(--muted);'>Las reseñas están siendo revisadas antes de publicarse.</p>";
+            }
+
+        } catch (error) {
+            console.error("Error cargando reseñas:", error);
+            listaTestimonios.innerHTML = "<p style='text-align:center; color: var(--muted);'>No se pudieron cargar las reseñas en este momento.</p>";
+        }
+    }
+    
+    loadReviews();
+}
